@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>For My Husband ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #d90429;
+            --secondary-color: #ef233c;
+            --accent-pink: #ff8fa3;
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --text-color: #640d14;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #ff6a88 50%, #ff99ac 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow-x: hidden;
+            color: var(--text-color);
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- ✨ ANIMATED BACKGROUND ELEMENTS --- */
+        #floatingContainer {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart-floater {
+            position: absolute;
+            bottom: -50px;
+            font-size: 24px;
+            opacity: 0.6;
+            animation: floatUpLinear 15s linear infinite;
+            filter: drop-shadow(0 0 5px rgba(255,255,255,0.5));
+        }
+
+        @keyframes floatUpLinear {
+            0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-110vh) scale(1.2) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- 🔒 LOGIN SCREEN --- */
+        #loginScreen {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(255, 143, 163, 0.1); 
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-content {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 900px;
+            width: 90%;
+            text-align: center;
+            animation: fadeIn 1.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .v-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+
+        .sub-text {
+            color: #fff;
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .form-control-love {
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid white;
+            border-radius: 50px;
+            padding: 15px 25px;
+            text-align: center;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            color: var(--primary-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+        .form-control-love:focus {
+            background: white;
+            outline: none;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+            border-color: var(--primary-color);
+        }
+
+        .btn-enter {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 40px;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(217, 4, 41, 0.4);
+        }
+        .btn-enter:hover {
+            transform: scale(1.05);
+            background: var(--secondary-color);
+            box-shadow: 0 6px 20px rgba(217, 4, 41, 0.6);
+        }
+
+        /* --- 🖼️ HEART FRAME --- */
+        .heart-frame-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 30px auto;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        .heart-frame {
+            width: 100%; height: 100%;
+            background: white;
+            clip-path: path('M150,90 C150,40 110,0 60,0 C26.6,0 0,26.6 0,60 C0,114.7 150,210 150,300 C150,210 300,114.7 300,60 C300,26.6 273.4,0 240,0 C190,0 150,40 150,90 Z');
+            display: flex; align-items: center; justify-content: center;
+        }
+        
+        .heart-frame img {
+            width: 95%; height: 95%;
+            object-fit: cover; 
+            object-position: center; 
+            clip-path: path('M150,90 C150,40 110,0 60,0 C26.6,0 0,26.6 0,60 C0,114.7 150,210 150,300 C150,210 300,114.7 300,60 C300,26.6 273.4,0 240,0 C190,0 150,40 150,90 Z');
+        }
+
+        /* --- 🌸 MAIN CONTENT --- */
+        .hidden { display: none !important; }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            height: 100%;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.6);
+            box-shadow: 0 15px 30px rgba(217, 4, 41, 0.15);
+            border-color: #fff;
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.1));
+        }
+
+        .card-title {
+            font-weight: 600;
+            color: var(--text-color);
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        /* --- 📦 MODAL IMAGE FIX --- */
+        .modal-content {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            border: none;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .modal-header { border: none; justify-content: center; padding-top: 25px; }
+        .modal-footer { border: none; justify-content: center; padding-bottom: 25px; }
+        
+        #modalTitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: var(--primary-color);
+        }
+
+        #modalImg {
+            width: auto;           
+            max-width: 100%;       
+            max-height: 50vh;      
+            display: block;
+            margin: 10px auto;     
+            object-fit: contain;   
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        #modalBody {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            color: #555;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            padding: 0 20px;
+        }
+
+        .btn-close-custom {
+            background: var(--primary-color);
+            border: none;
+            color: white;
+            border-radius: 50px;
+            padding: 10px 35px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-close-custom:hover {
+            background: var(--secondary-color);
+            transform: scale(1.05);
+        }
+
+        /* --- 🎁 NEW SURPRISE CARD STYLES --- */
+        .gift-container {
+            padding: 20px;
+        }
+        
+        .gift-box-btn {
+            background: linear-gradient(135deg, #ff9a9e 0%, #ff6a88 100%);
+            border-radius: 20px;
+            padding: 20px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 106, 136, 0.4);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .gift-box-btn:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(255, 106, 136, 0.6);
+        }
+        
+        .gift-emoji { font-size: 3rem; margin-bottom: 10px; animation: bounce 2s infinite; }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+
+        /* Song List Styles */
+        .song-list { list-style: none; padding: 0; text-align: left; }
+        .song-item {
+            background: #fff;
+            margin-bottom: 10px;
+            padding: 12px 15px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: 0.2s;
+        }
+        .song-item:hover { transform: translateX(5px); background: #fff0f3; }
+        .song-icon { color: var(--primary-color); margin-right: 15px; }
+
+        /* Love List Styles */
+        .love-list { text-align: left; padding-left: 20px; }
+        .love-list li { margin-bottom: 12px; font-family: 'Playfair Display', serif; font-size: 1.1rem; }
+        
+        /* Video Container */
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            background: #000;
+        }
+        .video-wrapper video {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+        }
+
+        .back-btn {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 50px;
+            padding: 5px 20px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+        .back-btn:hover { background: var(--primary-color); color: white; }
+
+        .surprise-gif {
+            width: 150px;
+            height: auto;
+            margin-bottom: 10px;
+            border-radius: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div id="floatingContainer"></div>
+
+<div id="loginScreen">
+    <div class="login-content">
+        <div class="row align-items-center">
+            <div class="col-md-5">
+                <div class="heart-frame-container">
+                    <div class="heart-frame">
+                        <img src="Images/Image1.jpeg" alt="Us">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-7">
+                <p class="sub-text">For My Husband</p>
+                <h1 class="v-title">Happy Valentine's Day Mehran❤️</h1>
+                
+                <div class="d-flex flex-column align-items-center justify-content-center mt-4">
+                    <input type="password" id="password" class="form-control-love mb-2" placeholder="Secret Password" style="max-width: 250px;">
+                    <button class="btn-enter" onclick="checkPassword()">UNLOCK MY HEART</button>
+                    <p id="errorMsg" class="mt-3 text-danger fw-bold" style="display:none;">Wrong password💔</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="mainContent" class="hidden py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h1 class="display-3 section-title" style="font-family: 'Dancing Script';">Open When... ❤️</h1>
+            <p class="lead text-white" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.2);" ; >Pick a card for exactly how you are feeling right now.</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="glass-card" onclick="openCard('miss')">
+                    <span class="card-icon">💕</span>
+                    <h5 class="card-title">You Miss Me</h5>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="glass-card" onclick="openCard('sad')">
+                    <span class="card-icon">😢</span>
+                    <h5 class="card-title">You Are Sad</h5>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="glass-card" onclick="openCard('happy')">
+                    <span class="card-icon">🥂</span>
+                    <h5 class="card-title">You Are Happy</h5>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="glass-card" onclick="openCard('sleep')">
+                    <span class="card-icon">🌙</span>
+                    <h5 class="card-title">You Can’t Sleep</h5>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="glass-card" onclick="openCard('lonely')">
+                    <span class="card-icon">🫂</span>
+                    <h5 class="card-title">You Feel Lonely</h5>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="glass-card" onclick="openCard('motivate')">
+                    <span class="card-icon">🦁</span>
+                    <h5 class="card-title">You need Motivation</h5>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="glass-card" onclick="openCard('stress')">
+                    <span class="card-icon">💆‍♂️</span>
+                    <h5 class="card-title">You Are Stressed</h5>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="glass-card" onclick="openCard('smile')">
+                    <span class="card-icon">😊</span>
+                    <h5 class="card-title">You want a Smile</h5>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="glass-card" onclick="openCard('random')">
+                    <span class="card-icon">🎁</span>
+                    <h5 class="card-title">Surprise for you</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="msgModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center p-3">
+            <div class="modal-header">
+                <h3 id="modalTitle">Title</h3>
+            </div>
+            <div class="modal-body">
+                <img id="modalImg" src="" alt="Memory">
+                <p id="modalBody" class="mt-3">Message text goes here...</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-close-custom" data-bs-dismiss="modal">Close Card</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="surpriseModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content text-center p-4" style="background: rgba(255, 250, 250, 0.95);">
+            <div class="modal-header border-0 d-block">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcDdtYWR3cGF4YnJnaW5oN3Z5aG94ZGh4Z3Z4aG94ZGh4Z3Z4aG94ZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/MDJ9IbxxvDUQM/giphy.gif" alt="Cat Love" class="surprise-gif">
+                <h2 class="v-title text-danger" style="font-size: 3.5rem;">Pick Your Gift!</h2>
+                <p>I have three surprises waiting for you...</p>
+            </div>
+            
+            <div class="modal-body">
+                
+                <div id="giftSelectionScreen" class="row g-3">
+                    <div class="col-md-4">
+                        <div class="gift-box-btn" onclick="showGift(1)">
+                            <div class="gift-emoji">🎁</div>
+                            <h4>Gift 1</h4>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="gift-box-btn" onclick="showGift(2)">
+                            <div class="gift-emoji">🎁</div>
+                            <h4>Gift 2</h4>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="gift-box-btn" onclick="showGift(3)">
+                            <div class="gift-emoji">🎁</div>
+                            <h4>Gift 3</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="giftContentScreen" class="hidden text-start">
+                    <button class="back-btn" onclick="resetSurpriseModal()"><i class="fas fa-arrow-left"></i> Back to Gifts</button>
+                    
+                    <div id="content-gift-1" class="hidden">
+                        <h3 class="text-center mb-4" style="font-family: 'Dancing Script'; color: var(--primary-color);">My Favorite Songs For You</h3>
+                        <ul class="song-list">
+                            <li class="song-item">
+                                <a href="https://youtu.be/4HRC6c5-2lQ?si=ZKUpfch-s7L8zrx8" target="_blank" style="text-decoration: none; color: inherit; width: 100%; display: flex; align-items: center;">
+                                    <i class="fas fa-music song-icon"></i> Yeh Raaten Yeh Mausam
+                                </a>
+                            </li>
+
+                            <li class="song-item">
+                                <a href="https://youtu.be/mNSYPtzpfd4?si=nFDL7-7IhoHxZf4s" target="_blank" style="text-decoration: none; color: inherit; width: 100%; display: flex; align-items: center;">
+                                    <i class="fas fa-music song-icon"></i> Jab Koi Baat Bigad Jaaye
+                                </a>
+                            </li>
+
+                            <li class="song-item">
+                                <a href="https://youtu.be/WKbwopSXLWU?si=NdXgqQX6Zkkplwtl" target="_blank" style="text-decoration: none; color: inherit; width: 100%; display: flex; align-items: center;">
+                                    <i class="fas fa-music song-icon"></i> Chaar Kadam
+                                </a>
+                            </li>
+
+                            <li class="song-item">
+                                <a href="https://youtu.be/LPpztd3Z19w?si=QzmzRQTGKBAEzuVF" target="_blank" style="text-decoration: none; color: inherit; width: 100%; display: flex; align-items: center;">
+                                    <i class="fas fa-music song-icon"></i> Fakira
+                                </a>
+                            </li>
+
+                            <li class="song-item">
+                                <a href="https://youtu.be/-BjZmE2gtdo?si=ULo4GDJ7s1GB0IPn" target="_blank" style="text-decoration: none; color: inherit; width: 100%; display: flex; align-items: center;">
+                                    <i class="fas fa-music song-icon"></i> Lover - Taylor Swift
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="text-center mt-3 text-muted"><small>Listen to these and think of me...</small></div>
+                    </div>
+
+                    <div id="content-gift-2" class="hidden">
+                        <h3 class="text-center mb-4" style="font-family: 'Dancing Script'; color: var(--primary-color);">10 Things I Love About You</h3>
+                        <ol class="love-list">
+                            <li> I love when you say Unsa you are most important to me😊.</li>
+                            <li> I love when you call me my Unsa, my love, my sweetheart and my cutie(although the last time you said my cutie was on 13 December😏).</li>   
+                            <li> I love when you compliment me and say to me "Unsa you are the most beautiful for me♥️."</li>
+                            <li> I love when you write this message to me "Unsa you are already inside the strong walls of my heart and I have many emotions for you.♥️"</li>
+                            <li> I love when you say "I'm always with you Unsa♥️."</li>
+                            <li> I love when you talk about our future and say to me "And in every moment of joy... Unsa I wish you could be with me♥️."</li>
+                            <li> I love your ambitions and how hard you work for us💕.</li>
+                            <li> I love your voice; it’s my favorite sound🥰.</li>
+                            <li> I love your eyes and the way you notice everything about me🤍.</li>
+                            <li> And I love you the most😘.</li>
+                        </ol>
+                    </div>
+
+                    <div id="content-gift-3" class="hidden">
+                        <h3 class="text-center mb-4" style="font-family: 'Dancing Script'; color: var(--primary-color);">A Special Message...</h3>
+                        <div class="video-wrapper">
+                            <video controls>
+                                <source src="Images/MyVideo.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <p class="text-center mt-3">Press play ❤️</p>
+                    </div>
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-close-custom" data-bs-dismiss="modal">Close Surprise</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+    // --- 1. FLOATING HEARTS ANIMATION ---
+    function createHearts() {
+        const container = document.getElementById('floatingContainer');
+        const symbols = ['❤️', '🤍', '💖', '✨'];
+        
+        for (let i = 0; i < 25; i++) {
+            const floater = document.createElement('div');
+            floater.classList.add('heart-floater');
+            floater.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+            floater.style.left = Math.random() * 100 + "vw";
+            floater.style.animationDuration = Math.random() * 10 + 10 + "s"; 
+            floater.style.fontSize = Math.random() * 20 + 15 + "px";
+            container.appendChild(floater);
+        }
+    }
+    createHearts();
+
+    // --- 2. MESSAGE BANK (Kept exactly as you had it) ---
+    const messageBank = {
+        miss: [
+            { text: "I know you’re missing me right now, but remember—every heartbeat of mine is still choosing you, even from miles away.", img: "Images/missyou.jpg" },
+            { text: "Close your eyes for a second. That’s me hugging you tighter than the distance allows.", img: "Images/Hug.jpg" },
+            { text: "Distance can keep our hands apart, but it can’t touch how deeply I love you.", img: "Images/Loveyou.jpg" },
+            { text: "If missing me hurts, just know I’m missing you twice as much.", img: "Images/Miss.jpg" },
+            { text: "No matter how far you are, you are still the safest place my heart knows.", img: "Images/Safeplace.jpg" },
+            { text: "Every day apart is just one day closer to the moment I get to see you again.", img: "Images/Future.jpg"},
+            { text: "I wish I could steal a minute from tomorrow just to be with you today.", img: "Images/Withyou.jpg" },
+            { text: "You’re not alone, love. My prayers, thoughts, and heart are always sitting right next to you.", img: "Images/Nextyou.jpg" },
+            { text: "When you miss me, smile—because that means what we have is real and worth the wait.", img: "Images/Wait.jpg" },
+            { text: "I’m counting the days, the hours, the seconds… until I can call you ‘mine’ without a screen between us.", img: "Images/Mine.jpg" },
+            { text: "Even from far away, you’re still the first person I want to tell everything to.", img: "Images/Everything.jpg" },
+            { text: "Distance is just a test, and I know our love is strong enough to pass it", img: "Images/love.jpg" },
+            { text: "Whenever you feel lonely, remember: there’s a wife out here loving you fiercely.", img: "Images/wife.jpg" },
+            { text: "I carry you with me in every dua, in every smile, and in every quiet moment.", img: "Images/dua.jpg" },
+            { text: "The miles between us are temporary. What we have is permanent.", img: "Images/missyou.jpg" },
+            { text: "If love could travel faster than light, I’d already be in your arms", img: "Images/arms.jpg" },
+            { text: "No distance can change the fact that you are my home.", img: "Images/home.jpg" },
+            { text: "Missing you is painful, but loving you makes it all worth it", img: "Images/lovingyou.jpg" },
+            { text: "You’re never out of my heart—not for a single second.", img: "Images/always.jpg" },
+            { text: "One day we’ll look back at this distance and be proud we survived it together.", img: "Images/together.jpg" }
+        ],
+        sad: [
+            { text: "My love, tough days happen. You’re doing better than you think.", img: "Images/backhug.jpg" },
+            { text: "Even on hard days, you’re still my strong man.", img: "Images/strongman.jpg" },
+            { text: "It’s okay to feel low. You don’t have to fix everything today", img: "Images/always.jpg" },
+            { text: "You’re allowed to rest. You don’t have to carry it all.", img: "Images/lovingyou.jpg" },
+            { text: "One step at a time, love. That’s more than enough.", img: "Images/enough.jpg" },
+            { text: "I’m always proud of you—especially on days like this.", img: "Images/days.jpg" },
+            { text: "Bad day ≠ bad life. This will pass.", img: "Images/willpass.jpg" },
+            { text: "Be gentle with yourself today. You deserve that.", img: "Images/gentle.jpg" },
+            { text: "You’re doing your best, and that truly matters.", img: "Images/matters.jpg" },
+            { text: "Even when you feel tired, you’re still amazing.", img: "Images/amazing.jpg" },
+            { text: "Pressure fades. Your strength doesn’t.", img: "Images/strength.jpg" },
+            { text: "I admire you more than you know.", img: "Images/admire.jpg" },
+            { text: "This moment won’t last forever, love.", img: "Images/foreever.jpg" },
+            { text: "You’re stronger than this rough patch.", img: "Images/stronger.jpg" },
+            { text: "Your effort never goes unnoticed—especially by me.", img: "Images/Hug.jpg" },
+            { text: "Slow down, breathe, and be kind to yourself.", img: "Images/kind.jpg" },
+            { text: "You’re still my favorite human—even on bad days.", img: "Images/favourite.jpg" },
+            { text: "Whatever today was, you handled it with heart.", img: "Images/handle.jpg" },
+            { text: "Tomorrow will feel lighter. I promise.", img: "Images/promise.jpg" },
+            { text: "You can call me-I'm always here for you...", img: "Images/here.jpg" }
+        ],
+        happy: [
+           { text: "Your smile reminds me why I love you so much.", img: "Images/gentle.jpg" },
+           { text: "I wish I could steal that smile with a kiss.", img: "Images/steal.jpg" },
+           { text: "That smile is home for me.", img: "Images/myhome.jpg" },
+           { text: "You happy = me happiest.", img: "Images/happiest.jpg" },
+           { text: "Keep smiling—my heart needs it.", img: "Images/keepsmiling.jpg" },
+           { text: "My heart feels lighter when you’re happy.", img: "Images/lighter.jpg" },
+           { text: "Even from far away, I can feel your smile.", img: "Images/away.jpg" },
+           { text: "Your happiness suits you perfectly.", img: "Images/suityou.jpg" },
+           { text: "I love this version of you—so full of joy.", img: "Images/laughing.jpg" },
+           { text: "That smile could fix my worst days.", img: "Images/fix.jpg" },
+           { text: "I fall in love with you all over again when you’re happy.", img: "Images/fallin.jpg" },
+           { text: "Every happy moment of yours feels like mine.", img: "Images/moment.jpg" },
+           { text: "That smile of yours deserves to last forever.", img: "Images/last.jpg" },
+           { text: "Keep smiling, my love—I’m smiling with you.", img: "Images/mesmiling.jpg" },
+           { text: "Nothing looks better on you than happiness.", img: "Images/better.jpg" },
+           { text: "I wish I could see that smile right now.", img: "Images/see.jpg" },
+           { text: "Save that smile for me—I’ll collect it later.", img: "Images/save.jpg" },
+           { text: "I can imagine your smile, and it’s making me smile too.", img: "Images/imagine.jpg" },
+           { text: "Knowing you’re happy makes my heart feel calm.", img: "Images/calm.jpg" },
+           { text: "I hope you know how good you look when you’re happy.", img: "Images/good.jpg" }
+        ],
+        sleep: [
+            { text: "If you can’t sleep, close your eyes and imagine my hand in yours. I’m right there, always.", img: "Images/hold.jpg" },
+            { text: "I wish I could whisper this instead of texting: you are my safest place, my peace, and my comfort.", img: "Images/peace.jpg" },
+            { text: "I miss the warmth of you beside me, but I carry it in my heart every night.", img: "Images/warmth.jpg" },
+            { text: "Just imagine me resting my head on your chest.", img: "Images/SofaHug.jpg" },
+            { text: "No matter how far you are, you’re the last thought in my mind before sleep.", img: "Images/admire.jpg" },
+            { text: "I wish I could steal your worries and replace them with my kisses.", img: "Images/amazing.jpg" },
+            { text: "One day, these lonely nights will be replaced with shared pillows and quiet laughter.", img: "Images/pillow.jpg" },
+            { text: "If your heart feels heavy, let mine carry some of it.", img: "Images/heavy.jpg" },
+            { text: "I hope my love wraps around you like a warm blanket right now.", img: "Images/blanket.jpg" },
+            { text: "If I were there, I’d kiss your forehead until sleep found you.", img: "Images/lay.jpg" },
+            { text: "I wish I could say “sleep well” while tucked under your arm.", img: "Images/tucked.jpg" },
+            { text: "If sleep won’t come, read this again: I love you more than words.", img: "Images/words.jpg" },
+            { text: "The night feels long, but my love for you is endless.", img: "Images/endless.jpg" },
+            { text: "Close your eyes, my husband. I’m dreaming of you already.", img: "Images/dreaming.jpg" },
+            { text: "I crave the simple miracle of falling asleep beside you.", img: "Images/besideyou.jpg" },
+            { text: "I miss your arms like the night misses the sun.", img: "Images/arms.jpg" },
+            { text: "Rest your mind, my love. Tomorrow is one day closer to us.", img: "Images/rest.jpg" },
+            { text: "I fall asleep missing you and wake up loving you even more.", img: "Images/lovingmore.jpg" },
+            { text: "You don’t have to sleep yet—just rest knowing you’re deeply loved.", img: "Images/deeply.jpg" },
+            { text: "Tonight, I’m sending you all my calm, my love, and my dreams.", img: "Images/better.jpg" }
+        ],
+        lonely: [
+            { text: "I love you more than all the miles between us.", img: "Images/miles.jpg" },
+            { text: "I miss your smile… it’s my favorite thing in the world.", img: "Images/wait.jpg" },
+            { text: "No matter where we are, you are the first thought in my morning and the last at night.", img: "Images/thought.jpg" },
+            { text: "I keep counting down the days until I can be in your arms… but until then, know I’m thinking of you.", img: "Images/until.jpg" },
+            { text: "If we were together, I’d be tickling you right now until you laughed.", img: "Images/save.jpg" },
+            { text: "It’s okay to feel lonely. Just remember, my love is right there with you.", img: "Images/right.jpg" },
+            { text: "Close your eyes and imagine me holding your hand. You’re never really alone.", img: "Images/kind.jpg" },
+            { text: "Missing each other is just a reminder of how strong our love is.", img: "Images/each.jpg" },
+            { text: "You’re my favorite hello and hardest goodbye.", img: "Images/goodbye.jpg" },
+            { text: "Every text, call, and memory reminds me how lucky I am to have you.", img: "Images/lucky.jpg" },
+            { text: "You make ordinary days feel magical. Can’t wait to see you again.", img: "Images/magical.jpg" },
+            { text: "Thinking of you just makes my day better. Hope this message does the same for you.", img: "Images/same.jpg" },
+            { text: "One day soon, these lonely days will be over, and I’ll be in your arms.", img: "Images/over.jpg" },
+            { text: "No matter the distance, you are my forever and always.", img: "Images/forever.jpg" },
+            { text: "Every day apart is a day closer to our hug. Can’t wait, my love", img: "Images/closer.jpg" },
+            { text: "I carry you in my heart everywhere I go.", img: "Images/go.jpg" },
+            { text: "Soon, these texts will be replaced by kisses and hugs.", img: "Images/hugs.jpg" },
+            { text: "You’re my favorite notification on my phone.", img: "Images/notification.jpg" },
+            { text: "The thought of you keeps me warm even on the coldest days.", img: "Images/Safeplace.jpg" },
+            { text: "Whenever you feel lonely, remember you are my favorite person in the world.", img: "Images/person.jpg" }
+        ],
+        motivate: [
+            { text: "Every challenge you face today is just another step closer to your success. Keep going!", img: "Images/step.jpg" },
+            { text: "I’m proud of the man you are and the goals you’re chasing. Don’t ever doubt yourself.", img: "Images/proud.jpg" },
+            { text: "Even miles apart, I feel your strength. You’ve got this!", img: "Images/feel.jpg" },
+            { text: "Take it one step at a time. Small progress is still progress, and I see it all.", img: "Images/progress.jpg" },
+            { text: "I know it’s tough, but you’re tougher. Keep pushing—you’re doing amazing.", img: "Images/doing.jpg" },
+            { text: "Believe in yourself like I believe in you. You’re capable of incredible things.", img: "Images/capable.jpg" },
+            { text: "Whenever you feel tired, remember why you started. I’m cheering for you from here.", img: "Images/cheering.jpg" },
+            { text: "You inspire me every day with your dedication. Keep shining, love.", img: "Images/shinig.jpg" },
+            { text: "Success is waiting for you on the other side of today’s challenges. Keep moving!", img: "Images/chasing.jpg" },
+            { text: "You are braver than you think and stronger than you feel. I know you can do this.", img: "Images/brave.jpg" },
+            { text: "Don’t let fear or doubt stop you. You’ve got a heart full of courage and talent.", img: "Images/courage.jpg" },
+            { text: "Even on hard days, remember: you’re not alone. I’m always with you in spirit.", img: "Images/spirit.jpg" },
+            { text: "I love seeing you chase your dreams. Your determination is unstoppable!", img: "Images/stop.jpg" },
+            { text: "Take a deep breath and remember: you’ve overcome so much already. This is nothing!", img: "Images/overcome.jpg" },
+            { text: "Even when it’s hard, I know you’ll push through. That’s why I love you.", img: "Images/push.jpg" },
+            { text: "You’ve got a mind that can conquer mountains and a heart that never quits.", img: "Images/heart.jpg" },
+            { text: "I can’t wait to see you succeed. Keep working hard, and I’ll be here cheering always.", img: "Images/always.jpg" },
+            { text: "I admire your courage and determination. You’re stronger than any challenge ahead.", img: "Images/ahead.jpg" },
+            { text: "Your hard work is paying off, even if you don’t see it yet. Keep the faith.", img: "Images/faith.jpg" },
+            { text: "I know you’re tired, but you’re unstoppable. Keep moving, and I’ll be here loving you.", img: "Images/moving.jpg" }
+        ],
+        stress: [
+            { text: "I love your heart, your brain, your soul. Stress doesn’t stand a chance.", img: "Images/slip.jpg" },
+            { text: "Imagine me beside you, rubbing your back, telling you it’s okay.", img: "Images/rubbing.jpg" },
+            { text: "I wish I could be there to hold you tight and let the stress slip away.", img: "Images/tight.jpg" },
+            { text: "Picture me gently kisses you on your forehead, just to make you smile.", img: "Images/imagination.jpg" },
+            { text: "Imagine me brushing my fingers through your hair while you close your eyes.", img: "Images/finger.jpg" },
+            { text: "I wish I could massage your shoulders and tell you you’re my hero", img: "Images/shoulder.jpg" },
+            { text: "I wish I could wrap my arms around you right now and let all your stress melt away.", img: "Images/around.jpg" },
+            { text: "Imagine my hands holding yours, telling you softly that everything will be fine.", img: "Images/fine.jpg" },
+            { text: "I’m right there behind you, rubbing your shoulders, whispering ‘I love you.", img: "Images/rubbing.jpg" },
+            { text: "Close your eyes and picture us laughing together—that tension will ease.", img: "Images/picture.jpg" },
+            { text: "You’re doing better than you think. I see your efforts and love them.", img: "Images/effort.jpg" },
+            { text: "Even when the world feels heavy, remember my love lifts you up.", img: "Images/lift.jpg" },
+            { text: "Whenever stress hits, think of me whispering: ‘You’re amazing, my love.", img: "Images/whispering.jpg" },
+            { text: "Take a pause, my love. Even superheroes need rest.", img: "Images/need.jpg" },
+            { text: "You’ve handled so much already. I’m proud of you every day.", img: "Images/handled.jpg" },
+            { text: "Even the strongest hearts need a little break. Let yourself breathe.", img: "Images/breathe.jpg" },
+            { text: "I know it’s tough right now, but I believe in you more than anything.", img: "Images/tough.jpg" },
+            { text: "Picture me smiling at you, sending you calm vibes.", img: "Images/smiling.jpg" },
+            { text: "Let’s imagine being together, relaxing, far from stress. Soon, we will.", img: "Images/relaxing.jpg" },
+            { text: "Remember, love—after every long day, there’s a cozy night waiting for us, even if only in dreams for now.", img: "Images/cozy.jpg" }
+        ],
+        smile: [
+            { text: "Your smile is my favorite thing in the world—don’t ever stop.", img: "Images/world.jpg" },
+            { text: "You have the power to make me smile… and I hope I do the same for you.", img: "Images/does.jpg" },
+            { text: "Remember, every time you smile, I fall for you again.", img: "Images/fall.jpg" },
+            { text: "I wish I could be the reason your cheeks hurt from smiling today.", img: "Images/hurt.jpg" },
+            { text: "Smile! I promise someone’s thinking about you right now (me!).", img: "Images/think.jpg" },
+            { text: "You’re my daily dose of happiness, don’t forget it.", img: "Images/happiness.jpg" },
+            { text: "Imagine us dancing, it will give you a smile.", img: "Images/dancing.jpg" },
+            { text: "Your smile should be illegal… it’s too cute.", img: "Images/together.jpg" },
+            { text: "Even in distance, your love makes me the happiest.", img: "Images/make.jpg" },
+            { text: "I want to be the reason your heart smiles as much as you make mine.", img: "Images/hearty.jpg" },
+            { text: "I’m falling in love with you all over again every time I think of your smile.", img: "Images/thinking.jpg" },
+            { text: "I wish I could hold you and see that gorgeous smile right now.", img: "Images/wife.jpg" },
+            { text: "I hope this message reminds you that someone adores you endlessly", img: "Images/adore.jpg" },
+            { text: "You are my favorite thought, my sweetest smile.", img: "Images/sweet.jpg" },
+            { text: "I wish I could be there to whisper sweet things and see you smile.", img: "Images/smiling.jpg" },
+            { text: "Your laughter is my favorite sound, your smile my favorite view.", img: "Images/view.jpg" },
+            { text: "I miss you more than words… and love you more than life itself.", img: "Images/lucky.jpg" },
+            { text: "Every heartbeat of mine whispers your name.", img: "Images/name.jpg" },
+            { text: "I want to fill your day with love, kisses, and smiles.", img: "Images/day.jpg" },
+            { text: "I hope your day is sprinkled with love… and thoughts of me.", img: "Images/me.jpg" }
+        ]
+    };
+
+    const titles = { miss: "Miss me?", sad: "Don't Sad", happy: "Celebrate!", sleep: "Goodnight", lonely: "I'm Here", motivate: "You Got This!", stress: "Breathe", smile: "Smile", random: "Surprise!" };
+
+    let msgModal = new bootstrap.Modal(document.getElementById('msgModal'));
+    let surpriseModal = new bootstrap.Modal(document.getElementById('surpriseModal'));
+    
+    // --- 3. MODIFIED CARD OPENING LOGIC ---
+    function openCard(cat) {
+        if (cat === 'random') {
+            // OPEN THE NEW SURPRISE MODAL
+            resetSurpriseModal(); // Ensure we start on the selection screen
+            surpriseModal.show();
+            confetti({ 
+                particleCount: 150, 
+                spread: 100, 
+                origin: { y: 0.6 },
+                colors: ['#ef233c', '#FFD700', '#ff8fa3'] 
+            });
+        } else {
+            // OPEN THE STANDARD MESSAGE MODAL
+            const data = messageBank[cat];
+            const randomChoice = data[Math.floor(Math.random() * data.length)];
+
+            document.getElementById('modalTitle').innerText = titles[cat];
+            document.getElementById('modalBody').innerText = randomChoice.text;
+            document.getElementById('modalImg').src = randomChoice.img;
+            
+            msgModal.show();
+            confetti({ 
+                particleCount: 50, 
+                spread: 70, 
+                origin: { y: 0.6 }, 
+                colors: ['#ef233c', '#ffffff', '#FFD700'] 
+            });
+        }
+    }
+
+    // --- 4. NEW LOGIC FOR SURPRISE CARD ---
+    function showGift(giftNum) {
+        // Hide selection screen
+        document.getElementById('giftSelectionScreen').classList.add('hidden');
+        
+        // Show content screen
+        document.getElementById('giftContentScreen').classList.remove('hidden');
+        
+        // Hide all specific contents first
+        document.getElementById('content-gift-1').classList.add('hidden');
+        document.getElementById('content-gift-2').classList.add('hidden');
+        document.getElementById('content-gift-3').classList.add('hidden');
+        
+        // Show the selected one
+        document.getElementById('content-gift-' + giftNum).classList.remove('hidden');
+        
+        // Specific animation for the video gift
+        if(giftNum === 3) {
+            confetti({ particleCount: 100, spread: 60, origin: { y: 0.7 } });
+        }
+    }
+
+    function resetSurpriseModal() {
+        document.getElementById('giftSelectionScreen').classList.remove('hidden');
+        document.getElementById('giftContentScreen').classList.add('hidden');
+        
+        // Pause video if it was playing
+        const video = document.querySelector('video');
+        if(video) video.pause();
+    }
+
+    // --- 5. PASSWORD LOGIC ---
+    function checkPassword() {
+        if (document.getElementById("password").value === "7MAY2003") {
+            confetti({ particleCount: 200, spread: 120, origin: { y: 0.6 } });
+            
+            const loginScreen = document.getElementById("loginScreen");
+            loginScreen.style.transition = "opacity 1s ease";
+            loginScreen.style.opacity = "0";
+            
+            setTimeout(() => {
+                loginScreen.style.display = "none";
+                const mainContent = document.getElementById("mainContent");
+                mainContent.classList.remove('hidden');
+                mainContent.style.animation = "fadeIn 1s forwards";
+            }, 1000);
+        } else {
+            document.getElementById("errorMsg").style.display = "block";
+            const input = document.getElementById("password");
+            input.style.transform = "translateX(10px)";
+            setTimeout(() => input.style.transform = "translateX(0)", 100);
+        }
+    }
+</script>
+</body>
+</html>
